@@ -1,7 +1,7 @@
-These three Verilog modules work together to handle scoring and display in the Mines game. The score module calculates points based on how risky your moves are—basically, the more mines on the board, the more points you get for each safe tile you reveal (with a base score of 100 points that increases by 50% per mine). If you hit a mine, it resets your score to zero. Based on the 
-
 These three Verilog modules work together to handle scoring and display in the Mines game. The score module calculates points based on the riskiness of your moves. Essentially, the more mines on the board, the more points you earn for each safe tile you reveal. The base score starts at 100 points and increases by 50% per mine. However, if you hit a mine, your score resets to zero.
 
 The other two modules manage the conversion of that score into a visual representation on seven-segment LED displays (the digital number displays made of lines). The three_decimal_vals_w_neg module takes the 24-bit score and splits it into individual digits, handling numbers up to 999,999 by breaking them down digit by digit. Then, the seven_segment module converts each digit into the corresponding pattern of segments to light up on the display (for example, an "8" lights up all segments, while a "1" only uses two).
 
 Together, these modules create a complete scoring system that tracks your progress and displays your current score on the FPGA board's LED displays. This makes the game more engaging by rewarding riskier moves with higher scores.
+
+The score is also determined based on the switch input, which is taken from the same binary value set by SW[3:0]. The SW[3:0] are both in the top level modules and they both change the variables in the mine_placement and score_module files to then be hidden on the screen provided 
