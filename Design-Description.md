@@ -1,0 +1,1 @@
+The game's split into different parts that handle gameplay, graphics, and what shows up on screen. We got the display modules working first so we could see what the game was doing and then we worked on the logic of the game. Just make sure to keep all the files in the same folder or it won't work.
