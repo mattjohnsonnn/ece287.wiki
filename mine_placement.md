@@ -1,0 +1,1 @@
+This module allowed the user to pseudo-randomly place a variable number of mines (1–15) around the display grid. This was achieved by combining LFSR logic with the binary value read from SW[3:0]. This module is a key component of the project’s functionality, as without the randomness and the placement of mines within the tiles, there would be no game functionality.
