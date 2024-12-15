@@ -1,0 +1,9 @@
+This code was provided to us by Dr. Jamieson. Its primary function is to read a memory file of an image and display it on a 640x480 pixel monitor. However, within this VGA setup, the image is "compressed" from 640x480 to 160x120 pixels, making each individual pixel more visible. After getting the VGA to display our own image grid, we decided it would be more efficient to handle the screen's movement within the module itself, due to the way the image display was implemented.
+
+The movement is controlled by KEY[2] and KEY[3] on the FPGA board, which move the cursor right and down, respectively. When SW[8] is on, these directions are reversed to left and up. Initially, the VGA displayed the static memory file of the image, which made it difficult to update the image dynamically while the code was running. To solve this, we implemented cursor movement directly within the VGA code. This involved calculating the exact pixel locations of the center of each tile, with the starting position set to the center of the top-left tile in the grid.
+
+We also added a live cursor on the screen to indicate the player's current position on the board. This feature worked well, but some visual errors occurred. Specifically, an extra black pixel and an extra white pixel appeared to move randomly around the screen.
+
+Another feature added to the module was a green pixel that would appear when a tile was clicked, indicating that the tile had already been selected. However, this feature also had some issues: sometimes, after clicking and moving horizontally, the green pixel would appear after moving again, without actually pressing KEY[1] to select the current position. KEY[0] was used to reset the cursor's position to its initial location.
+
+Finally, the VGA display included a feature where the entire screen would turn red if a mine was clicked, signaling the end of the game.
